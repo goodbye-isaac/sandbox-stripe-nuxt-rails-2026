@@ -1,6 +1,7 @@
 FROM ruby:4.0-slim
 
-WORKDIR /backend
+ARG UID=1000
+ARG GID=1000
 
 RUN apt-get update -qq && \
     apt-get install -y --no-install-recommends \
@@ -11,14 +12,26 @@ RUN apt-get update -qq && \
         curl && \
     rm -rf /var/lib/apt/lists/*
 
-COPY Gemfile* ./
+#ホストと同じ UID/GIDでユーザー作成
+RUN groupadd --system --gid ${GID} rails && \
+    useradd -m --uid ${UID} --gid ${GID} rails
+
+WORKDIR /backend
+
+#作業ディレクトリとgemインストール先の所有権を非rootユーザーへ変更
+RUN mkdir -p /usr/local/bundle && \
+    chown -R rails:rails /backend /usr/local/bundle
+
+COPY --chmod=755 entrypoint.sh /usr/bin/
+
+USER rails
+
+COPY --chown=rails:rails Gemfile* ./
 
 RUN bundle install
 
-COPY . ./
+COPY --chown=rails:rails . ./
 
-COPY entrypoint.sh /usr/bin/
-RUN chmod +x /usr/bin/entrypoint.sh
 ENTRYPOINT ["entrypoint.sh"]
 
 EXPOSE 3000
