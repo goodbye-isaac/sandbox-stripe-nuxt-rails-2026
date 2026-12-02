@@ -34,6 +34,6 @@ module Backend
       g.assets false
       g.skip_routes true
       g.test_framework false
-    end  
+    end
   end
 end
