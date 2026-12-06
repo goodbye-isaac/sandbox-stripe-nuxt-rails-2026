@@ -31,6 +31,7 @@ services:
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-password}
       DATABASE_NAME: ${POSTGRES_DB:-backend_development}
       DATABASE_PORT: ${POSTGRES_PORT:-5432}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN}
       RAILS_ENV: development
     depends_on:
       db:
