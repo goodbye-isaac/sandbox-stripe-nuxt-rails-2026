@@ -1,20 +1,14 @@
 Rails.application.routes.draw do
   scope :api do
-    devise_for :customers, skip: :all
-
-    devise_scope :customer do
-      post   "customers/sign_in",  to: "customer/sessions#create"
-      delete "customers/sign_out", to: "customer/sessions#destroy"
-
-      post   "customers/password", to: "customer/passwords#create"
-      patch  "customers/password", to: "customer/passwords#update"
-      put    "customers/password", to: "customer/passwords#update"
-
-      post   "customers",          to: "customer/registrations#create"
-      patch  "customers",          to: "customer/registrations#update"
-      put    "customers",          to: "customer/registrations#update"
-      delete "customers",          to: "customer/registrations#destroy"
-    end
+    devise_for :customers, path: '', path_names: {
+      sign_in: 'login',
+      sign_out: 'logout',
+      registration: 'signup'
+    },
+    controllers: {
+      sessions: 'customer/sessions',
+      registrations: 'customer/registrations'
+    }
 
     devise_for :admins, skip: :all
 
