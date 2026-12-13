@@ -29,28 +29,23 @@ class Customer::SessionsController < Devise::SessionsController
   private
 
   def respond_with(resource, _opt = {})
-    render json: {
+    render status: :ok, json: {
       status: {code: 200, message: "Logged in successfully."},
-      data: {
-        id: resource.id,
-        name: resource.name,
-        email: resource.email,
-        created_at: resource.created_at
-      }
-    },status: :ok
+      data: CustomerResource.new(resource).serializable_hash 
+    }
   end
   
   def respond_to_on_destroy
     if current_user
-      render json: {
+      render status: :ok, json: {
         status: 200,
         messages: "Logged out successfully"
-      },status: :ok
+      }
     else
-      render json: {
+      render status: :unauthrized, json: {
         status: 401,
         message: "Couldn't find an active session"
-      },status: :unauthrized
+      }
     end
   end
 end

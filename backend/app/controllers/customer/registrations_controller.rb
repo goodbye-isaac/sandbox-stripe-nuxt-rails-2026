@@ -65,23 +65,18 @@ class Customer::RegistrationsController < Devise::RegistrationsController
 
   def respond_with(resource, _opts = {})
     if request.method == "POST" && resource.persisted?
-      render json: {
+      render status: :ok, json: {
         status: {code: 200, message: "Signed up successfully."},
-        data: {
-          id: resource.id,
-          name: resource.name,
-          email: resource.email,
-          created_at: resource.created_at
-        }
-      },status: :ok
+        data:  CustomerResource.new(resource).serializable_hash 
+      }
     elsif request.method == "DELETE"
-      render json: {
+      render status: :ok, json: {
         status: {code: 200, message: "Account deleted successfully."}
-      },status: :ok
+      }
     else
-      render json: {
+      render status: :unprocessable_entity, json: {
         status: {code: 422, message: "Customer couldn't be created successfully.#{resource.errors.full_messages.to_sentence}"}
-      },status: :unprocessable_entity
+      }
     end
   end
 end
