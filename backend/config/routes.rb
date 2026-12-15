@@ -25,6 +25,8 @@ Rails.application.routes.draw do
       put    "admins",          to: "admin/registrations#update"
       delete "admins",          to: "admin/registrations#destroy"
     end
+    
+    get '/current_customer', to: 'current_customer#index'
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

@@ -36,13 +36,13 @@ class Customer::SessionsController < Devise::SessionsController
   end
   
   def respond_to_on_destroy
-    if current_user
+    if current_customer
       render status: :ok, json: {
         status: 200,
-        messages: "Logged out successfully"
+        message: "Logged out successfully"
       }
     else
-      render status: :unauthrized, json: {
+      render status: :unauthorized, json: {
         status: 401,
         message: "Couldn't find an active session"
       }
