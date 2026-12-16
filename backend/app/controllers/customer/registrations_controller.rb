@@ -64,12 +64,17 @@ class Customer::RegistrationsController < Devise::RegistrationsController
   private
 
   def respond_with(resource, _opts = {})
-    if request.method == "POST" && resource.persisted?
+    if request.post? && resource.persisted?
       render status: :ok, json: {
         status: {code: 200, message: "Signed up successfully."},
         data:  CustomerResource.new(resource).serializable_hash 
       }
-    elsif request.method == "DELETE"
+    elsif (request.patch? || request.put?) && resource.errors.empty?
+      render status: :ok, json: {
+        status: { code: 200, message: "Account updated successfully." },
+        data: CustomerResource.new(resource).serializable_hash
+      }
+    elsif request.delete?
       render status: :ok, json: {
         status: {code: 200, message: "Account deleted successfully."}
       }
