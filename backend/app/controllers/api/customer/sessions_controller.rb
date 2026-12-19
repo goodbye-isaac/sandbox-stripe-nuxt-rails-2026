@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Customer::SessionsController < Devise::SessionsController
+class Api::Customer::SessionsController < Devise::SessionsController
   include RackSessionFix
   respond_to :json
   # before_action :configure_sign_in_params, only: [:create]

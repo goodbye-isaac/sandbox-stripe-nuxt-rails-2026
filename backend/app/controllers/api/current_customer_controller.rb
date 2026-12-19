@@ -1,4 +1,4 @@
-class CurrentCustomerController < ApplicationController
+class Api::CurrentCustomerController < ApplicationController
   before_action :authenticate_customer!
   def index
     render status: :ok, json: {

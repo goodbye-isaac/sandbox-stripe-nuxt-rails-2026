@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Customer::PasswordsController < Devise::PasswordsController
+class Api::Admin::PasswordsController < Devise::PasswordsController
   # GET /resource/password/new
   # def new
   #   super

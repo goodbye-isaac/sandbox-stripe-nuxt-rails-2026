@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Customer::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+class Api::Customer::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   # You should configure your model like this:
   # devise :omniauthable, omniauth_providers: [:twitter]
 
