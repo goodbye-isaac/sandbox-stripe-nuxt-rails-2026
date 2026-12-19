@@ -317,10 +317,10 @@ Devise.setup do |config|
     #JWTの署名につかう秘密鍵
     jwt.secret = Rails.application.credentials.fetch(:secret_key_base)
     jwt.dispatch_requests = [
-      ['POST', %r{^/api/login$}]
+      ['POST', %r{^/api/(customers|admins)/login$}]
     ]
     jwt.revocation_requests = [
-      ['DELETE', %r{^/api/logout$}]
+      ['DELETE', %r{^/api/(customers|admins)/logout$}]
     ]
     jwt.expiration_time = 30.minutes.to_i
   end

@@ -1,8 +1,8 @@
 Rails.application.routes.draw do
+  devise_for :customers, skip: :all
+  devise_for :admins, skip: :all
+
   namespace :api do
-    devise_for :customers, skip: :all
-    devise_for :admins, skip: :all
-    
     devise_scope :customer do
       post   "customers/login",  to: "customer/sessions#create"
       delete "customers/logout", to: "customer/sessions#destroy"
