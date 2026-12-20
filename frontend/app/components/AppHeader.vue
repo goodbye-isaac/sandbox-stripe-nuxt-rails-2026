@@ -69,6 +69,10 @@ const isDropdownOpen = ref(false)
             </div>
             
             <div class="border-t border-gray-100 py-1 px-4">
+              <NuxtLink to="/customer/edit" class="text-gray-900 active:text-gray-300 cursor-pointer">Account settings</NuxtLink>
+            </div>
+            
+            <div class="border-t border-gray-100 py-1 px-4">
               <button @click="handleLogout" class="text-gray-900 active:text-gray-300 cursor-pointer">Log out</button>
             </div>
             <div class="border-t border-gray-100 py-1 px-4">
