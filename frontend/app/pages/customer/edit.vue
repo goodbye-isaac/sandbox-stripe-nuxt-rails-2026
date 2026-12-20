@@ -40,6 +40,10 @@ const handleUpdate = async () => {
         errorMessage.value = 'エラーが発生しました'  
     }
 }
+
+definePageMeta({
+    middleware: 'customer-auth',
+})
 </script>
 <template>
     <div>
