@@ -16,7 +16,7 @@ const handleLogin = async () => {
             }
         })
 
-        customer.value = response
+        customer.value = response.data
 
         await navigateTo('/')
     } catch (error){

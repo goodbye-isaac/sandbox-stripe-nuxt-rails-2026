@@ -1,7 +1,7 @@
 export default defineEventHandler(async (event) => {
     const { email, password } = await readBody(event)
     
-    const response = await $fetch.raw('/api/login', {
+    const response = await $fetch.raw('/api/customers/login', {
         baseURL: 'http://backend:3000',
         method: 'POST',
         body: {
