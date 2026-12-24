@@ -24,6 +24,10 @@ const handleSignup = async () => {
         errorMessage.value = 'エラーが発生しました'  
     }
 }
+
+definePageMeta({
+    middleware: 'customer-guest',
+})
 </script>
 <template>
     <div>

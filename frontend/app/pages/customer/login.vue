@@ -23,6 +23,10 @@ const handleLogin = async () => {
         errorMessage.value = 'メールアドレスまたはパスワードが違います'  
     }
 }
+
+definePageMeta({
+    middleware: 'customer-guest',
+})
 </script>
 <template>
     <div>
