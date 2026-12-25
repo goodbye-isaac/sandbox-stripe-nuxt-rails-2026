@@ -21,17 +21,18 @@ Rails.application.routes.draw do
       post   "admins/login",  to: "admin/sessions#create"
       delete "admins/logout", to: "admin/sessions#destroy"
 
-      post   "admins/password", to: "admin/passwords#create"
-      patch  "admins/password", to: "admin/passwords#update"
-      put    "admins/password", to: "admin/passwords#update"
+      # post   "admins/password", to: "admin/passwords#create"
+      # patch  "admins/password", to: "admin/passwords#update"
+      # put    "admins/password", to: "admin/passwords#update"
 
-      post   "admins",          to: "admin/registrations#create"
-      patch  "admins",          to: "admin/registrations#update"
-      put    "admins",          to: "admin/registrations#update"
-      delete "admins",          to: "admin/registrations#destroy"
+      # post   "admins",          to: "admin/registrations#create"
+      # patch  "admins",          to: "admin/registrations#update"
+      # put    "admins",          to: "admin/registrations#update"
+      # delete "admins",          to: "admin/registrations#destroy"
     end
     
     get '/current_customer', to: 'current_customer#index'
+    get '/current_admin', to: 'current_admin#index'
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

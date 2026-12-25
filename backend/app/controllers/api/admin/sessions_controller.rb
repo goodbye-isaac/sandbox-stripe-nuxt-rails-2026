@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Api::Admin::SessionsController < Devise::SessionsController
+  include RackSessionFix
+  respond_to :json
   # before_action :configure_sign_in_params, only: [:create]
 
   # GET /resource/sign_in
@@ -24,4 +26,26 @@ class Api::Admin::SessionsController < Devise::SessionsController
   # def configure_sign_in_params
   #   devise_parameter_sanitizer.permit(:sign_in, keys: [:attribute])
   # end
+  private
+
+  def respond_with(resource, _opt = {})
+    render status: :ok, json: {
+      status: {code: 200, message: "Logged in successfully."},
+      data: AdminResource.new(resource).serializable_hash 
+    }
+  end
+  
+  def respond_to_on_destroy
+    if current_admin
+      render status: :ok, json: {
+        status: 200,
+        message: "Logged out successfully"
+      }
+    else
+      render status: :unauthorized, json: {
+        status: 401,
+        message: "Couldn't find an active session"
+      }
+    end
+  end
 end
